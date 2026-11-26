@@ -71,3 +71,24 @@ Route::get('/em-breve', fn () => response('Página em construção', 503));
 Route::redirect('/loja', '/feira', 302);
 Route::permanentRedirect('/produtos-antigos', '/produtos');
 
+// --- A06 / A07: Cardápio com Controller ---
+Route::get('/cardapio-do-dia', [CardapioController::class, 'index'])->name('cardapio');
+
+// --- A08 / A09: Produtos ---
+Route::get('/produtos', [ProdutoController::class, 'index'])->name('produtos.index');
+Route::get('/produtos/categoria/{categoria}', [ProdutoController::class, 'categoria'])
+    ->whereAlpha('categoria')
+    ->name('produtos.categoria');
+Route::get('/produtos/{id}/json', [ProdutoController::class, 'showJson'])
+    ->whereNumber('id')
+    ->name('produtos.show-json');
+Route::get('/produtos/{id}', [ProdutoController::class, 'show'])
+    ->whereNumber('id')
+    ->name('produtos.show');
+
+// --- A10: Inscrição ---
+Route::get('/inscricao', [InscricaoController::class, 'create'])->name('inscricao.create');
+Route::post('/inscricao', [InscricaoController::class, 'store'])->name('inscricao.store');
+
+// --- FALLBACK (SEMPRE POR ÚLTIMO) ---
+Route::fallback(fn () => response('<h1>404 - Página não encontrada na Feira Digital</h1>', 404));
