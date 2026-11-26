@@ -48,3 +48,19 @@ Route::get('/perfil-criado', function () {
     ], 201);
 });
 
+// --- A03 ---
+Route::get('/tabuada/{numero}', function (int $numero) {
+    $saida = '';
+    for ($i = 1; $i <= 10; $i++) {
+        $saida .= "{$numero} x {$i} = " . ($numero * $i) . "<br>";
+    }
+    return $saida;
+})->whereNumber('numero');
+
+Route::get('/idade/{ano}', function (int $ano) {
+    $anoAtual = (int) date('Y');
+    $idade = $anoAtual - $ano;
+    return "Quem nasceu em {$ano} tem ou vai fazer {$idade} anos em {$anoAtual}.";
+})->whereNumber('ano');
+
+Route::get('/boas-vindas-turma/{turma?}', fn (string $turma = 'ADS') => "Bem-vinda, turma de {$turma}!");
