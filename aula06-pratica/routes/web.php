@@ -25,3 +25,26 @@ Route::get('/cartao', function () {
     ';
 });
 
+// --- A02 ---
+Route::get('/perfil-json', function () {
+    return [
+        'nome' => 'Emyliano Carvalho Costa',
+        'semestre' => 3,
+        'media' => 8.5,
+        'bolsista' => false,
+        'disciplinas' => ['Programação Web I', 'Banco de Dados', 'Engenharia de Software'],
+        'endereco' => ['cidade' => 'Boa Viagem', 'uf' => 'CE'],
+    ];
+});
+
+Route::get('/perfil-criado', function () {
+    return response()->json([
+        'nome' => 'Emyliano Carvalho Costa',
+        'semestre' => 3,
+        'media' => 8.5,
+        'bolsista' => false,
+        'disciplinas' => ['Programação Web I', 'Banco de Dados', 'Engenharia de Software'],
+        'endereco' => ['cidade' => 'Boa Viagem', 'uf' => 'CE'],
+    ], 201);
+});
+
