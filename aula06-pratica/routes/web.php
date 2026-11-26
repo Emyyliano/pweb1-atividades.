@@ -64,3 +64,10 @@ Route::get('/idade/{ano}', function (int $ano) {
 })->whereNumber('ano');
 
 Route::get('/boas-vindas-turma/{turma?}', fn (string $turma = 'ADS') => "Bem-vinda, turma de {$turma}!");
+
+// --- A04 ---
+Route::get('/admin', fn () => response('Área restrita', 403));
+Route::get('/em-breve', fn () => response('Página em construção', 503));
+Route::redirect('/loja', '/feira', 302);
+Route::permanentRedirect('/produtos-antigos', '/produtos');
+
