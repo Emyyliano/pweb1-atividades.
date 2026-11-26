@@ -1,3 +1,8 @@
-<div>
-    <!-- The best way to take care of the future is to take care of the present moment. - Thich Nhat Hanh -->
-</div>
+<nav>
+    <a href="{{ route('inicio') }}">Início</a>
+    <a href="{{ route('produtos.index') }}">Produtos</a>
+    <a href="{{ route('cardapio') }}">Cardápio</a>
+    <a href="{{ route('sobre') }}">Sobre</a>
+    <a href="{{ route('contato') }}">Contato</a>
+    <a href="{{ route('inscricao.create') }}">Inscrição</a>
+</nav>
