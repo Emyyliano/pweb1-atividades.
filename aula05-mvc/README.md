@@ -18,7 +18,7 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 - Database agnostic [schema migrations](https://laravel.com/docs/migrations).
 - [Robust background job processing](https://laravel.com/docs/queues).
 - [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
+- [Aula 05 — Rotas, Views e Controllers (SUTE)](https://github.com/Emyyliano/pweb1-atividades./tree/main/aula05-mvc)
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
 ## Learning Laravel
