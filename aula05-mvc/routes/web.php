@@ -3,16 +3,16 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('home');
+})->name('home');
 
 Route::get('/sobre', function () {
-    return 'Sistema Único de Transportes Escolares (SUTE)';
+    return view('sobre');
 })->name('sobre');
 
 Route::get('/contato', function () {
     return view('contato');
-});
+})->name('contato');
 
 Route::get('/veiculos/{id}', function (int $id) {
     return "Detalhes do veículo número {$id}";
