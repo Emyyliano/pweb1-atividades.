@@ -6,7 +6,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/quem-somos', function () {
+Route::get('/sobre', function () {
     return 'Sistema Único de Transportes Escolares (SUTE)';
 })->name('sobre');
 
@@ -21,9 +21,13 @@ Route::get('/veiculos/{id}', function (int $id) {
 Route::get('/saudacao/{nome?}', function (string $nome = 'visitante') {
     return "Olá, {$nome}! Bem-vindo ao SUTE.";
 });
+Route::post('/mensagem', function () {
+    return 'Mensagem recebida pelo SUTE';
+});
 
 Route::redirect('/inicio', '/');
 
 Route::fallback(function () {
     return response('Essa página não existe no sistema SUTE.', 404);
 });
+
