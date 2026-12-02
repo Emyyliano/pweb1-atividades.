@@ -25,6 +25,18 @@ Route::post('/mensagem', function () {
     return 'Mensagem recebida pelo SUTE';
 });
 
+Route::get('/veiculos', function () {
+    $veiculos = [
+        ['id' => 1, 'tipo' => 'Ônibus', 'placa' => 'SUT-1020', 'capacidade' => 45, 'ativo' => true],
+        ['id' => 2, 'tipo' => 'Van', 'placa' => 'SUT-3040', 'capacidade' => 15, 'ativo' => true],
+        ['id' => 3, 'tipo' => 'Micro-ônibus', 'placa' => 'SUT-5060', 'capacidade' => 28, 'ativo' => false],
+    ];
+
+    $aviso = "<script>alert('XSS executado!');</script> Manutenção preventiva sexta-feira.";
+
+    return view('veiculos.index', compact('veiculos', 'aviso'));
+})->name('veiculos.index');
+
 Route::redirect('/inicio', '/');
 
 Route::fallback(function () {
