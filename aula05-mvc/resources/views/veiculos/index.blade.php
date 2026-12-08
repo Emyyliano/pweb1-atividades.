@@ -5,18 +5,11 @@
 @section('conteudo')
     <h2>Frota de Veículos</h2>
 
-    <p><strong>Aviso seguro (com escapamento):</strong> {{ $aviso }}</p>
-
     <ul>
         @forelse ($veiculos as $veiculo)
             <li>
-                <strong>{{ $veiculo['tipo'] }}</strong> — Placa: {{ $veiculo['placa'] }}
-                ({{ $veiculo['capacidade'] }} lugares) —
-                @if ($veiculo['ativo'])
-                    Em operação
-                @else
-                    Em manutenção
-                @endif
+                {{ $veiculo->getResumo() }}
+                — <a href="{{ route('veiculos.show', $veiculo->id) }}">Ver detalhes</a>
             </li>
         @empty
             <li>Nenhum veículo cadastrado na frota.</li>
