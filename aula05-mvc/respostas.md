@@ -1,5 +1,16 @@
-## Atividade 01
-```
+# Aula 05: MVC e Orientação a Objetos na prática
+
+Nome: Emyliano Carvalho Costa
+
+Turma: S4 ADS
+
+Projeto: `aula05-mvc` (SUTE)
+
+## Atividade 01: Primeiras rotas do SUTE (`/`, `/sobre`, `/contato`)
+
+### Saídas
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/ -->
+```http
 HTTP/1.1 200 OK
 Host: 127.0.0.1:8000
 Connection: close
@@ -13,7 +24,8 @@ Set-Cookie: laravel-session=eyJpdiI6IlpSaWF3MmZ6L3JVd08vS3c3b3lSUmc9PSIsInZhbHVl
 Sistema Único de Transportes Escolares (SUTE)
 ```
 
-```
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/contato -->
+```http
 HTTP/1.1 200 OK
 Host: 127.0.0.1:8000
 Connection: close
@@ -37,7 +49,20 @@ Set-Cookie: laravel-session=eyJpdiI6Imt6UTBYOUlUV3VWMWp1U0x5ZGlnU3c9PSIsInZhbHVl
 </html>
 ```
 
-```
+### Caminho da requisição
+`GET / -> rota (web.php) -> closure -> HTML 200`
+`GET /contato -> rota (web.php) -> closure -> HTML 200`
+
+### Respostas
+- **Cabeçalho `Content-Type`:** Tanto ao retornar texto puro (`/`) quanto ao retornar marcação HTML em string (`/contato`), o Laravel envia `Content-Type: text/html; charset=utf-8` por padrão.
+- **Execução inicial sem camadas MVC:** Nesta primeira etapa, as rotas respondem diretamente via *closures* definidas em `routes/web.php`, antes da introdução de Controllers, Views Blade e modelos de domínio.
+
+
+## Atividade 02: Parâmetros de rota obrigatórios e opcionais
+
+### Saídas
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/veiculos/7 -->
+```http
 HTTP/1.1 200 OK
 Host: 127.0.0.1:8000
 Connection: close
@@ -50,7 +75,9 @@ Set-Cookie: laravel-session=eyJpdiI6IkREL2tCT2dRZ1ZNRnhMaFJWYTZTRUE9PSIsInZhbHVl
 
 Detalhes do veículo número 7
 ```
-```
+
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/veiculos/abc -->
+```http
 HTTP/1.1 404 Not Found
 Host: 127.0.0.1:8000
 Connection: close
@@ -67,7 +94,9 @@ Content-Type: text/html; charset=utf-8
 
         <title>Not Found</title>
 ```
-```
+
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/saudacao -->
+```http
 HTTP/1.1 200 OK
 Host: 127.0.0.1:8000
 Connection: close
@@ -81,7 +110,8 @@ Set-Cookie: laravel-session=eyJpdiI6IkxNdHNFSm9HOGcrcWI0ZVRZaVlNNXc9PSIsInZhbHVl
 Olá, visitante! Bem-vindo ao SUTE.
 ```
 
-```
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/saudacao/Ana -->
+```http
 HTTP/1.1 200 OK
 Host: 127.0.0.1:8000
 Connection: close
@@ -95,7 +125,22 @@ Set-Cookie: laravel-session=eyJpdiI6IkkyUnRZVS9XSTlORzNrVkhjbDJvR3c9PSIsInZhbHVl
 Olá, Ana! Bem-vindo ao SUTE.
 ```
 
-```
+### Caminho da requisição
+`GET /veiculos/7 -> rota (web.php) -> closure -> HTML 200`
+`GET /veiculos/abc -> roteador (whereNumber) -> HTTP 404`
+`GET /saudacao -> rota (web.php) -> closure -> HTML 200`
+`GET /saudacao/Ana -> rota (web.php) -> closure -> HTML 200`
+
+### Respostas
+- **Restrição numérica (`whereNumber`):** Ao acessar `/veiculos/7`, a rota casa e exibe o detalhe; ao acessar `/veiculos/abc`, o `whereNumber('id')` bloqueia o valor não numérico na camada de roteamento, devolvendo `404 Not Found` antes de acionar a aplicação.
+- **Parâmetro opcional (`{nome?}`):** O modificador `?` permite chamar `/saudacao` sem argumento (assumindo o valor padrão `'visitante'`) ou `/saudacao/Ana` (recebendo `'Ana'`).
+
+
+## Atividade 03: Redirecionamentos e rota de fallback (`404`)
+
+### Saídas
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/inicio -->
+```http
 HTTP/1.1 302 Found
 Host: 127.0.0.1:8000
 Connection: close
@@ -121,7 +166,8 @@ Set-Cookie: laravel-session=eyJpdiI6ImJUTktyY2UxTDNYelBvcDVYN20rS2c9PSIsInZhbHVl
 </html>
 ```
 
-```
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/rota-inexistente -->
+```http
 HTTP/1.1 404 Not Found
 Host: 127.0.0.1:8000
 Connection: close
@@ -135,7 +181,20 @@ Set-Cookie: laravel-session=eyJpdiI6ImdFd0NvTTBzNTNuNkxDNzJIUzNLNEE9PSIsInZhbHVl
 Essa página não existe no sistema SUTE.
 ```
 
-```
+### Caminho da requisição
+`GET /inicio -> rota (web.php) -> redirect -> HTTP 302 (Location: /)`
+`GET /rota-inexistente -> Route::fallback (web.php) -> HTTP 404`
+
+### Respostas
+- **Redirecionamento `302 Found`:** `Route::redirect('/inicio', '/')` devolve status `302` com o cabeçalho `Location: /`, instruindo o cliente a fazer uma nova requisição `GET` para `/`.
+- **Fallback personalizado:** `Route::fallback(...)` captura qualquer URL que não casou com nenhuma rota definida e devolve a mensagem personalizada `"Essa página não existe no sistema SUTE."` com código HTTP `404`.
+
+
+## Atividade 04: Requisições `POST` e proteção CSRF (`419`)
+
+### Saídas
+<!-- Teste realizado: curl.exe -i -X POST http://127.0.0.1:8000/mensagem -->
+```http
 HTTP/1.1 419 unknown status
 Host: 127.0.0.1:8000
 Connection: close
@@ -150,22 +209,273 @@ Set-Cookie: laravel-session=eyJpdiI6ImpDR25EakRucGV0Q1Jyd0E0SjhuUEE9PSIsInZhbHVl
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+### Caminho da requisição
+`POST /mensagem (sem token CSRF) -> middleware VerifyCsrfToken -> HTTP 419`
+
+### Respostas
+- **Erro `419 Page Expired`:** Toda requisição `POST` no grupo `web` exige um token CSRF válido vinculado à sessão do usuário. Ao enviar um `POST` direto pelo terminal (`curl.exe -i -X POST`) sem o `_token` gerado por `@csrf`, o Laravel bloqueia a requisição com status `419`.
+
+
+## Atividade 05: Views Blade e layout base (`layouts/app.blade.php`)
+
+### Saídas 
+<!-- Teste realizado: -i http://127.0.0.1:8000/sobre --> 
+
+```text
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre — SUTE</title>
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/estilo.css">
+</head>
+<body>
+    <header>
+        <h1>SUTE — Sistema Único de Transportes Escolares</h1>
+        <nav>
+    <a href="http://127.0.0.1:8000">Início</a>
+    <a href="http://127.0.0.1:8000/veiculos">Veículos</a>
+    <a href="http://127.0.0.1:8000/sobre">Sobre</a>
+    <a href="http://127.0.0.1:8000/contato">Contato</a>
+</nav>    </header>
+
+    <main>
+            <h2>Sobre o sistema</h2>
+    <p>O SUTE organiza a frota escolar (ônibus e vans) e o atendimento aos alunos da rede pública.</p>
+    </main>
+
+    <footer>
+        <p>SUTE — Prefeitura Municipal de Boa Viagem/CE</p>
+    </footer>
+</body>
+</html>
+```
+
+### Caminho da requisição
+`GET /sobre -> rota (web.php) -> PaginaController@sobre -> view sobre (layouts.app) -> HTML 200`
+
+### Respostas
+- **Herança de layout com Blade:** O arquivo `resources/views/layouts/app.blade.php` centraliza a estrutura HTML, o cabeçalho azul do SUTE, o menu e o rodapé, expondo áreas dinâmicas com `@yield('titulo')` e `@yield('conteudo')`.
+- **Alinhamento das `@section`:** As views filhas usam `@extends('layouts.app')` e envolvem todo o conteúdo dentro de `@section('conteudo') ... @endsection`; se o nome da `@section` não coincidir com o `@yield` do layout, o Blade renderiza o conteúdo solto acima do cabeçalho.
+
+
+## Atividade 06: Rotas nomeadas e menu de navegação
+
+### Saídas
+<!-- Teste realizado: php artisan route:list --except-vendor -->
+
+```text
+GET|HEAD   / ................................................................................................................. home › PaginaController@home
+  GET|HEAD   contato ..................................................................................................... contato › PaginaController@contato
+  ANY        inicio ................................................................................................. Illuminate\Routing › RedirectController
+  POST       mensagem ..................................................................................................................... routes/web.php:24
+  GET|HEAD   saudacao/{nome?} ............................................................................................................. routes/web.php:20
+  GET|HEAD   sobre ........................................................................................................... sobre › PaginaController@sobre
+  GET|HEAD   veiculos .............................................................................................. veiculos.index › VeiculoController@index
+  POST       veiculos .............................................................................................. veiculos.store › VeiculoController@store
+  GET|HEAD   veiculos/novo ....................................................................................... veiculos.create › VeiculoController@create
+  GET|HEAD   veiculos/{id} ........................................................................................... veiculos.show › VeiculoController@show
+  GET|HEAD   {fallbackPlaceholder} ........................................................................................................ routes/web.php:30
+```
+
+### Caminho da requisição
+`GET / -> rota nomeada 'home' (web.php) -> PaginaController@home -> view home (layouts.app) -> HTML 200`
+
+### Respostas
+- **Vantagem do helper `route()`:** Ao referenciar links no menu por nomes (`route('home')`, `route('veiculos.index')`, `route('sobre')`, `route('contato')`), qualquer alteração no caminho da URL em `routes/web.php` é refletida automaticamente em todas as views sem quebrar a navegação.
+
+
+## Atividade 07: Refatorando rotas para Controllers (`PaginaController` e `VeiculoController`)
+
+### Saídas
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/contato -->
+```text
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Contato — SUTE</title>
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/estilo.css">
+</head>
+<body>
+    <header>
+        <h1>SUTE — Sistema Único de Transportes Escolares</h1>
+        <nav>
+    <a href="http://127.0.0.1:8000">Início</a>
+    <a href="http://127.0.0.1:8000/veiculos">Veículos</a>
+    <a href="http://127.0.0.1:8000/sobre">Sobre</a>
+    <a href="http://127.0.0.1:8000/contato">Contato</a>
+</nav>    </header>
+
+    <main>
+            <h2>Contato</h2>
+    <p>Secretaria Municipal de Educação — Boa Viagem/CE</p>
+    <p>E-mail: transporte@prefeitura.ce.gov.br</p>
+    </main>
+
+    <footer>
+        <p>SUTE — Prefeitura Municipal de Boa Viagem/CE</p>
+    </footer>
+</body>
+</html>
+```
+
+### Caminho da requisição
+`GET /contato -> rota (web.php) -> PaginaController@contato -> view contato (layouts.app) -> HTML 200`
+
+### Respostas
+- **Separação de responsabilidades (MVC):** `PaginaController` concentra as páginas institucionais (`home`, `sobre`, `contato`), enquanto `VeiculoController` concentra as operações da frota (`index`, `create`, `store`, `show`), deixando `routes/web.php` enxuto apenas com o mapeamento das rotas.
+
+
+## Atividade 08: Domínio Orientado a Objetos (`Veiculo`, `Onibus` e `Van`)
+
+### Saídas
+<!-- Teste realizado:
+curl.exe -i http://127.0.0.1:8000/veiculos
+curl.exe -i http://127.0.0.1:8000/veiculos/1 -->
+
+```text
+</nav>    </header>
+
+    <main>
+            <h1>Frota de Veículos</h1>
+
+    <p><a href="http://127.0.0.1:8000/veiculos/novo">+ Novo veículo</a></p>
+
+    
+    <ul>
+                    <li>
+                Ônibus Escolar — Placa ABC-1234 (44 lugares) — Em operação
+                — <a href="http://127.0.0.1:8000/veiculos/1">Ver detalhes</a>
+            </li>
+                    <li>
+                Van Escolar — Placa DEF-5678 (15 lugares) — Em operação
+                — <a href="http://127.0.0.1:8000/veiculos/2">Ver detalhes</a>
+            </li>
+                    <li>
+                Ônibus Escolar — Placa GHI-9012 (48 lugares) — Em manutenção
+                — <a href="http://127.0.0.1:8000/veiculos/3">Ver detalhes</a>
+            </li>
+            </ul>
+    </main>
+
+    <footer>
+        <p>SUTE — Prefeitura Municipal de Boa Viagem/CE</p>
+    </footer>
+</body>
+</html>
+```
 
 ```
-## Atividade 02
+</nav>    </header>
 
-## Atividade 03
+    <main>
+            <h1>Detalhes do Veículo</h1>
 
-## Atividade 04
+    <p>Ônibus Escolar — Placa ABC-1234 (44 lugares) — Em operação</p>
 
-## Atividade 05
+    <ul>
+        <li><strong>ID:</strong> 1</li>
+        <li><strong>Tipo:</strong> Ônibus Escolar</li>
+        <li><strong>Placa:</strong> ABC-1234</li>
+        <li><strong>Capacidade:</strong> 44 lugares</li>
+        <li><strong>Status:</strong> Em operação</li>
+    </ul>
 
-## Atividade 06
+    <p><a href="http://127.0.0.1:8000/veiculos">← Voltar para a frota</a></p>
+    </main>
 
-## Atividade 07
+    <footer>
+        <p>SUTE — Prefeitura Municipal de Boa Viagem/CE</p>
+    </footer>
+</body>
+</html>
+```
+### Caminho da requisição
+`GET /veiculos -> rota (web.php) -> VeiculoController@index -> view veiculos.index (layouts.app) -> HTML 200`
+`GET /veiculos/1 -> rota (web.php) -> VeiculoController@show -> view veiculos.show (layouts.app) -> HTML 200`
 
-## Atividade 08
+### Respostas
+- **Herança e classe abstrata:** A classe abstrata `App\Domain\Veiculo` define os atributos comuns (`id`, `placa`, `capacidade`, `ativo`) e a assinatura base dos métodos, enquanto `Onibus` e `Van` especializam os tipos concretos da frota do SUTE.
+- **Polimorfismo na camada de apresentação:** Tanto `index.blade.php` quanto `show.blade.php` chamam `$veiculo->getResumo()` diretamente nos objetos da frota, permitindo que cada subclasse formate sua descrição sem condicionais espalhadas na view.
 
-## Atividade 09
 
-## Atividade 10
+## Atividade 09: Cadastro de veículos (`create`/`store`) e persistência na sessão
+
+### Saídas
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/veiculos/novo -->
+```text
+    <main>
+            <h1>Cadastrar Novo Veículo</h1>
+
+    
+    <form action="http://127.0.0.1:8000/veiculos" method="POST">
+        <input type="hidden" name="_token" value="I4beWApJjPYs2WNiq0fGzmDEyE0Qg2zMTQsOrBdH" autocomplete="off">
+        <div>
+            <label for="tipo">Tipo:</label>
+            <select name="tipo" id="tipo" required>
+                <option value="onibus" >Ônibus</option>
+                <option value="van" >Van</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="placa">Placa:</label>
+            <input type="text" name="placa" id="placa" value="" required>
+        </div>
+
+        <div>
+            <label for="capacidade">Capacidade (lugares):</label>
+            <input type="number" name="capacidade" id="capacidade" value="" min="1" max="80" required>
+        </div>
+
+        <div>
+            <label>
+                <input type="checkbox" name="ativo" value="1" checked>
+                Em operação
+            </label>
+        </div>
+
+        <button type="submit">Salvar veículo</button>
+    </form>
+
+    <p><a href="http://127.0.0.1:8000/veiculos">← Voltar para a frota</a></p>
+    </main>
+
+    <footer>
+        <p>SUTE — Prefeitura Municipal de Boa Viagem/CE</p>
+    </footer>
+</body>
+```
+
+### Caminho da requisição
+`GET /veiculos/novo -> rota (web.php) -> VeiculoController@create -> view veiculos.create (layouts.app) -> HTML 200`
+`POST /veiculos -> rota (web.php) -> VeiculoController@store -> HTTP 302 (Location: /veiculos) -> GET /veiculos -> VeiculoController@index -> view veiculos.index -> HTML 200`
+
+### Respostas
+- **Ordem das rotas:** `GET /veiculos/novo` deve ser declarada antes de `GET /veiculos/{id}` para que `"novo"` não seja confundido com um ID numérico de veículo.
+- **Validação, sessão OO e padrão PRG:** O `store()` valida os dados (`tipo`, `placa`, `capacidade`, `ativo`), instancia `new Onibus(...)` ou `new Van(...)`, salva na chave `sute_veiculos` da sessão e redireciona (`302`) para `veiculos.index` com mensagem flash (`with('sucesso', ...)`), aplicando o padrão **Post/Redirect/Get** para evitar reenvio duplicado ao atualizar a página.
+
+
+## Atividade 10: Validação do fluxo completo e conferência final do projeto
+
+### Saídas
+<!-- Teste realizado: curl.exe -i http://127.0.0.1:8000/veiculos/999 -->
+```text
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.0
+Cache-Control: no-cache, private
+date: Wed, 09 Dec 2026 01:37:34 GMT
+Content-Type: text/html; charset=utf-8
+```
+
+### Caminho da requisição
+`GET /veiculos/999 -> rota (web.php) -> VeiculoController@show -> abort(404) -> HTTP 404`
+
+### Respostas
+- **Tratamento de ID inexistente:** Quando um ID numérico válido no formato (ex.: `999`) não existe na frota armazenada em `session('sute_veiculos')`, o `VeiculoController@show` executa `abort(404)`, impedindo acesso a índice indefinido e retornando `404 Not Found`.
+- **Integridade da sessão:** O método `obterFrota()` verifica se todos os itens armazenados em `sute_veiculos` são objetos válidos com o método `getResumo()`, reinicializando a frota padrão com instâncias de `Onibus` e `Van` caso existam arrays antigos na sessão.
