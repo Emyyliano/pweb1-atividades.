@@ -1,7 +1,25 @@
 <?php
 
+use App\Domain\Transporte\Onibus;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => 'Transporte Escolar');
+
+Route::get('/sobre', fn () => 'Cadastro e simulação da frota de transporte escolar.');
+
+Route::get('/status', fn () => [
+    'sistema' => 'Transporte Escolar',
+    'tema' => 14,
+    'autor' => 'Emyliano Carvalho Costa',
+    'versao' => '1.0',
+]);
+
+Route::get('/simular/{quantidade}', function (int $quantidade) {
+    $onibus = new Onibus('ABC-1234', 44);
+    $total = number_format($onibus->calcularCusto($quantidade), 2, ',', '.');
+
+    return "Custo de {$quantidade} km: R$ {$total}";
+})->whereNumber('quantidade');
+
+Route::get('/manutencao', fn () => response('Sistema em manutenção', 503));
+Route::redirect('/inicio', '/');

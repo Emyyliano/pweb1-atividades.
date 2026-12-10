@@ -29,7 +29,43 @@ c) _(responda aqui)_
 
 ### Saídas
 ```
-(cole aqui o curl.exe -i de /status, /manutencao e /inicio)
+{"sistema":"Transporte Escolar","tema":14,"autor":"Emyliano Carvalho Costa","versao":"1.0"}
+```
+```
+Sistema em manutenção
+```
+```
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/'" />
+
+        <title>Redirecting to /</title>
+    </head>
+    <body>
+        Redirecting to <a href="/">/</a>.
+    </body>
+</html>
+```
+```
+Custo de 2 km: R$ 11,00
+```
+```
+    <body class="antialiased bg-white text-black">
+        <div class="relative flex items-top justify-center min-h-screen bg-white text-black sm:items-center sm:pt-0" role="main">
+            <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
+                <div class="flex items-center pt-8 sm:justify-start sm:pt-0">
+                    <h1 class="px-4 text-lg text-black border-r border-gray-400">
+                        404                    </h1>
+
+                    <div class="ml-4 text-lg text-black">
+                        Not Found                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
 ```
 
 a) Content-Type do /status: _(responda aqui)_ — Location do /inicio: _(responda aqui)_
