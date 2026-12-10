@@ -27,7 +27,35 @@ class VeiculoController extends Controller
     {
         return view('veiculos.create');
     }
+    public function index()
+    {
+        return view('veiculos.index', ['veiculos' => $this->itens()]);
+    }
+    private function criar(array $dados): Veiculo
+    {
+        $placa = strtoupper($dados['placa']);
+        $capacidade = (int) $dados['capacidade'];
 
+        return match ($dados['tipo']) {
+            'onibus' => new Onibus($placa, $capacidade),
+            'van' => new Van($placa, $capacidade),
+        };
+    }
+
+    public function show(int $indice)
+    {
+        $veiculo = $this->itens()[$indice] ?? abort(404);
+
+        return view('veiculos.show', compact('veiculo', 'indice'));
+    }
+
+    public function json()
+    {
+        return response()->json(array_map(
+            fn (Veiculo $veiculo) => $veiculo->paraArray(),
+            $this->itens(),
+        ));
+    }
     public function store(Request $request)
     {
         $dados = $request->validate([
