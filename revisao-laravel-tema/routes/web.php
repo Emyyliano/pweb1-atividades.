@@ -9,7 +9,9 @@ Route::get('/', fn () => view('inicio', [
     'tema' => 'Tema 14 · Cadastro e simulação da frota',
 ]))->name('inicio');
 
-Route::get('/sobre', fn () => 'Cadastro e simulação da frota de transporte escolar.');
+Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
+Route::view('/manutencao', 'manutencao', [], 503);
+Route::permanentRedirect('/catalogo', '/veiculos');
 
 Route::get('/status', fn () => [
     'sistema' => 'Transporte Escolar',
@@ -25,7 +27,7 @@ Route::get('/simular/{quantidade}', function (int $quantidade) {
     return "Custo de {$quantidade} km: R$ {$total}";
 })->whereNumber('quantidade');
 
-Route::get('/manutencao', fn () => response('Sistema em manutenção', 503));
+
 Route::redirect('/inicio', '/');
 
 Route::get('/veiculos', [VeiculoController::class, 'index'])->name('veiculos.index');
