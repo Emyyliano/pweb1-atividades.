@@ -1,0 +1,16 @@
+﻿
+  GET|HEAD   / ........................................................................................ inicio › routes/web.php:7
+  ANY        inicio ..................................................................... Illuminate\Routing › RedirectController
+  GET|HEAD   manutencao ....................................................................................... routes/web.php:28
+  GET|HEAD   simular/{quantidade} ............................................................................. routes/web.php:21
+  GET|HEAD   sobre ............................................................................................ routes/web.php:12
+  GET|HEAD   status ........................................................................................... routes/web.php:14
+  GET|HEAD   veiculos .................................................................. veiculos.index › VeiculoController@index
+  POST       veiculos .................................................................. veiculos.store › VeiculoController@store
+  GET|HEAD   veiculos/json ............................................................... veiculos.json › VeiculoController@json
+  GET|HEAD   veiculos/novo ........................................................... veiculos.create › VeiculoController@create
+  GET|HEAD   veiculos/{indice} ........................................................... veiculos.show › VeiculoController@show
+  GET|HEAD   {fallbackPlaceholder} ............................................................................ routes/web.php:42
+
+                                                                                                              Showing [12] routes
+
