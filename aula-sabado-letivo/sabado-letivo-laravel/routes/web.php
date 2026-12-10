@@ -3,7 +3,10 @@
 use App\Domain\Transporte\Onibus;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => 'Transporte Escolar');
+Route::get('/', fn () => view('inicio', [
+    'sistema' => 'Transporte Escolar',
+    'tema' => 'Tema 14 · Cadastro e simulação da frota',
+]))->name('inicio');
 
 Route::get('/sobre', fn () => 'Cadastro e simulação da frota de transporte escolar.');
 
