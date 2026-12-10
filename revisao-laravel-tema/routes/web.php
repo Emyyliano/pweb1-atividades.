@@ -3,6 +3,7 @@
 use App\Domain\Transporte\Onibus;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VeiculoController;
+use Illuminate\Http\Request;
 
 Route::get('/', fn () => view('inicio', [
     'sistema' => 'Transporte Escolar',
@@ -18,6 +19,22 @@ Route::get('/status', fn () => [
     'tema' => 14,
     'autor' => 'Emyliano Carvalho Costa',
     'versao' => '1.0',
+]);
+Route::match(['get', 'post'], '/contato', function (Request $request) {
+    if ($request->isMethod('post')) {
+        $request->validate([
+            'mensagem' => ['required', 'string', 'min:10'],
+        ]);
+
+        return back()->with('sucesso', 'Mensagem recebida!');
+    }
+
+    return view('contato');
+})->name('contato');
+
+Route::any('/eco', fn (Request $request) => [
+    'verbo' => $request->method(),
+    'dados' => $request->all(),
 ]);
 
 Route::get('/simular/{quantidade}', function (int $quantidade) {

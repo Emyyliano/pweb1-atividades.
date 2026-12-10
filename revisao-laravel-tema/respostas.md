@@ -92,3 +92,12 @@ GET|HEAD   veiculos ..................................................... veicul
 O redirecionamento `301` de `/catalogo` indica que o endereço antigo mudou permanentemente para `/veiculos`. O `302` de `/inicio` indica um redirecionamento temporário para `/`.
 
 Usei `Route::view` para renderizar páginas que recebem dados fixos. A página `/sobre` recebe a versão `2.0`. A página `/manutencao` exibe uma mensagem e devolve `503` de propósito. Um controller é útil quando a rota precisa consultar dados, validar entradas ou tomar decisões antes de responder.
+
+## T04 — Contato e eco
+
+- Formulário vazio: The mensagem field is required.
+- Formulário com mensagem válida: Mensagem recebida!
+- `DELETE /contato`: [HTTP 405]. A rota aceita apenas GET e POST, então espero `405`.
+- `POST /contato` sem token: [HTTP 419]. O POST está cadastrado, mas precisa de um token CSRF válido. Espero `419`.
+- `GET /eco?x=1`: {"verbo":"GET","dados":{"x":"1"}}. Espero que mostre o verbo `GET` e o parâmetro `x` com valor `"1"`.
+- `PUT /eco` sem token: [HTTP 419]. A rota aceita PUT, mas o middleware pode barrar a requisição antes de executar a closure. Espero `419`.
