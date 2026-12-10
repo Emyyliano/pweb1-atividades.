@@ -7,7 +7,18 @@ Tema: Transporte Escolar
 
 ### Saída do tinker
 ```
-(cole aqui a saída do terminal)
+> (new \App\Domain\Transporte\Onibus('ABC-1234', 44))->calcularCusto(2);
+
+= 11.0
+
+> (new \App\Domain\Transporte\Van('DEF-5678', 15))->calcularCusto(2);
+
+= 6.4
+
+> new \App\Domain\Transporte\Van('DEF-5678', 21);
+
+   InvalidArgumentException  A capacidade deve ficar entre 1 e 20 lugares.
+
 ```
 
 a) Saída colada acima.
