@@ -116,4 +116,19 @@ O método recebe o `Request` do Laravel. A URL fornece o índice do veículo e, 
 
 ### Teste sem valor padrão
 
-[Remova temporariamente `= 1` da assinatura de `simular()`, acesse `/veiculos/0/simular` e anote o erro que apareceu. Deu (ArgumentCountError)
+[Remova temporariamente `= 1` da assinatura de `simular()`, acesse `/veiculos/0/simular` e anote o erro que apareceu. Deu (ArgumentCountError) ]
+
+## T06 — Agrupamento de rotas
+
+### Comparação dos mapas
+
+```text
+-  GET|HEAD   / ........................................................................... inicio ÔÇ║ routes/web.php:8
++  GET|HEAD   / .................................................................... inicio ÔÇ║ PaginaController@inicio
+```
+
+### Explicação
+
+A página inicial e o contato passaram a usar `PaginaController`. Na frota, o grupo declara uma vez o controller, o prefixo de endereço `veiculos` e o prefixo de nome `veiculos.`. Assim, os nomes completos, os endereços e os verbos continuam disponíveis como antes.
+
+Antes do agrupamento, `routes/web.php` tinha [número] linhas. Depois, ficou com [número] linhas.
