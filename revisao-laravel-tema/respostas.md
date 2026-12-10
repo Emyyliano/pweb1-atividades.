@@ -77,3 +77,18 @@ GET|HEAD   veiculos ..................................................... veicul
 ### O que os filtros mostraram
 
 `--name` filtra pelo nome da rota, como `veiculos.index`. `--path` filtra pelo endereço, como `/veiculos/novo`. No mapa inicial, ambos mostraram as mesmas cinco rotas da frota. A opção `-v` mostrou o grupo `web`, que dá suporte à sessão, à proteção CSRF e às mensagens de validação no formulário.
+
+## T03 — Views e redirecionamento permanente
+
+### Resultados dos testes
+
+- `/sobre`: mostrou Versão 2.0 · Cadastro de veículos e estimativa de custo por quilômetro.
+- `/catalogo`: HTTP 301 e /veiculos
+- `/inicio`: HTTP 302 e /
+- `/manutencao`: 503 Service Unavailable, text/html; charset=utf-8 e Sistema em manutenção Tente novamente mais tarde.
+
+### Explicação
+
+O redirecionamento `301` de `/catalogo` indica que o endereço antigo mudou permanentemente para `/veiculos`. O `302` de `/inicio` indica um redirecionamento temporário para `/`.
+
+Usei `Route::view` para renderizar páginas que recebem dados fixos. A página `/sobre` recebe a versão `2.0`. A página `/manutencao` exibe uma mensagem e devolve `503` de propósito. Um controller é útil quando a rota precisa consultar dados, validar entradas ou tomar decisões antes de responder.
