@@ -38,4 +38,11 @@ class VeiculoController extends Controller
 
         return view('veiculos.show', compact('veiculo', 'indice'));
     }    
+    public function json()
+    {
+        return response()->json(array_map(
+            fn (Veiculo $veiculo) => $veiculo->paraArray(),
+            $this->itens(),
+        ));
+    }   
 }

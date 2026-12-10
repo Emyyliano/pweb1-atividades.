@@ -30,6 +30,8 @@ Route::redirect('/inicio', '/');
 
 Route::get('/veiculos', [VeiculoController::class, 'index'])->name('veiculos.index');
 
+Route::get('/veiculos/json', [VeiculoController::class, 'json'])->name('veiculos.json');
+
 Route::get('/veiculos/{indice}', [VeiculoController::class, 'show'])
     ->whereNumber('indice')
     ->name('veiculos.show');
