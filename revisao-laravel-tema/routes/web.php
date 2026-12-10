@@ -54,6 +54,10 @@ Route::post('/veiculos', [VeiculoController::class, 'store'])->name('veiculos.st
 
 Route::get('/veiculos/json', [VeiculoController::class, 'json'])->name('veiculos.json');
 
+Route::get('/veiculos/{indice}/simular/{quantidade?}', [VeiculoController::class, 'simular'])
+    ->whereNumber(['indice', 'quantidade'])
+    ->name('veiculos.simular');
+    
 Route::get('/veiculos/{indice}', [VeiculoController::class, 'show'])
     ->whereNumber('indice')
     ->name('veiculos.show');

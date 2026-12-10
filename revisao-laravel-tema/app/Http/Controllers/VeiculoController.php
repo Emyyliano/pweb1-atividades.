@@ -41,7 +41,21 @@ class VeiculoController extends Controller
             'van' => new Van($placa, $capacidade),
         };
     }
+    public function simular(Request $request, int $indice, int $quantidade = 1)
+    {
+        $veiculo = $this->itens()[$indice] ?? abort(404);
+        $total = $veiculo->calcularCusto($quantidade);
 
+        if ($request->query('formato') === 'json') {
+            return response()->json([
+                'placa' => $veiculo->getPlaca(),
+                'quilometros' => $quantidade,
+                'total' => $total,
+            ]);
+        }
+
+        return view('veiculos.simular', compact('veiculo', 'quantidade', 'total'));
+    }
     public function show(int $indice)
     {
         $veiculo = $this->itens()[$indice] ?? abort(404);

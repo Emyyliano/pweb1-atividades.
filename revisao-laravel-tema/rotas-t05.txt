@@ -1,0 +1,20 @@
+﻿
+  GET|HEAD   / ........................................................................... inicio ÔÇ║ routes/web.php:8
+  ANY        catalogo ...................................................... Illuminate\Routing ÔÇ║ RedirectController
+  GET|POST|HEAD contato ................................................................ contato ÔÇ║ routes/web.php:23
+  ANY        eco ................................................................................. routes/web.php:35
+  ANY        inicio ........................................................ Illuminate\Routing ÔÇ║ RedirectController
+  GET|HEAD   manutencao ............................................................................................ 
+  GET|HEAD   simular/{quantidade} ................................................................ routes/web.php:40
+  GET|HEAD   sobre ........................................................................................... sobre
+  GET|HEAD   status .............................................................................. routes/web.php:17
+  GET|HEAD   veiculos ..................................................... veiculos.index ÔÇ║ VeiculoController@index
+  POST       veiculos ..................................................... veiculos.store ÔÇ║ VeiculoController@store
+  GET|HEAD   veiculos/json .................................................. veiculos.json ÔÇ║ VeiculoController@json
+  GET|HEAD   veiculos/novo .............................................. veiculos.create ÔÇ║ VeiculoController@create
+  GET|HEAD   veiculos/{indice} .............................................. veiculos.show ÔÇ║ VeiculoController@show
+  GET|HEAD   veiculos/{indice}/simular/{quantidade?} .................. veiculos.simular ÔÇ║ VeiculoController@simular
+  GET|HEAD   {fallbackPlaceholder} ............................................................... routes/web.php:65
+
+                                                                                                 Showing [16] routes
+

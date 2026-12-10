@@ -12,6 +12,9 @@
             <li>
                 {{ $quilometros }} km:
                 R$ {{ number_format($veiculo->calcularCusto($quilometros), 2, ',', '.') }}
+                <a href="{{ route('veiculos.simular', ['indice' => $indice, 'quantidade' => $quilometros]) }}">
+                    Simular {{ $quilometros }} km
+                </a>
             </li>
         @endforeach
     </ul>

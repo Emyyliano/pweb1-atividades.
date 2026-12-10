@@ -101,3 +101,19 @@ Usei `Route::view` para renderizar páginas que recebem dados fixos. A página `
 - `POST /contato` sem token: [HTTP 419]. O POST está cadastrado, mas precisa de um token CSRF válido. Espero `419`.
 - `GET /eco?x=1`: {"verbo":"GET","dados":{"x":"1"}}. Espero que mostre o verbo `GET` e o parâmetro `x` com valor `"1"`.
 - `PUT /eco` sem token: [HTTP 419]. A rota aceita PUT, mas o middleware pode barrar a requisição antes de executar a closure. Espero `419`.
+
+## T05 — Simulação por veículo
+
+| Endereço | Resultado observado |
+| --- | --- |
+| `/veiculos/0/simular` | ABC-1234 · 1 km · R$ 5,50 |
+| `/veiculos/0/simular/2` | ABC-1234 · 2 km · R$ 11,00 |
+| `/veiculos/0/simular/2?formato=json` | {"placa":"ABC-1234","quilometros":2,"total":11} |
+| `/veiculos/99/simular/2` | 404 Not Found |
+| `/veiculos/0/simular/2.5` | Página não encontrada |
+
+O método recebe o `Request` do Laravel. A URL fornece o índice do veículo e, quando presente, a distância. A query string `formato=json` é lida pelo `Request` e escolhe a resposta JSON.
+
+### Teste sem valor padrão
+
+[Remova temporariamente `= 1` da assinatura de `simular()`, acesse `/veiculos/0/simular` e anote o erro que apareceu. Deu (ArgumentCountError)
