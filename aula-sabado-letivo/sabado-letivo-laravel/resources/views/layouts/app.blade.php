@@ -9,9 +9,13 @@
 <body>
     <header>
         @include('partials.menu')
+        
     </header>
 
     <main>
+        @if (session('sucesso'))
+            <p class="sucesso" role="status">{{ session('sucesso') }}</p>
+        @endif
         @yield('conteudo')
     </main>
 
